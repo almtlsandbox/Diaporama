@@ -156,6 +156,25 @@ class Handler(BaseHTTPRequestHandler):
                 left -= len(chunk)
 
 
+def choose_folder():
+    """Fenêtre de choix de dossier. Renvoie le chemin, None si annulé,
+    ou "" si aucune fenêtre n'est possible (pas de tkinter, pas d'écran)."""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            root.attributes("-topmost", True)
+        except tk.TclError:
+            pass
+        path = filedialog.askdirectory(title="Choisissez le dossier de photos et vidéos", mustexist=True)
+        root.destroy()
+        return path or None
+    except Exception:
+        return ""
+
+
 def lan_ip():
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -181,6 +200,10 @@ def main():
     args = ap.parse_args()
 
     folder = args.dossier
+    if not folder:
+        folder = choose_folder()
+        if folder is None:          # fenêtre de choix fermée sans choisir
+            sys.exit(0)
     if not folder:
         try:
             folder = input("Chemin du dossier de photos/vidéos : ")

@@ -8,12 +8,29 @@ Un seul fichier Python, aucune dépendance.
 
 ## Installation (Windows)
 
-1. Installer « Python 3 » depuis le Microsoft Store (une seule fois).
-2. Copier `slideshow.py` et `Diaporama.bat` dans le même dossier.
+1. Sur cette page, bouton vert **Code**, puis **Download ZIP**, et décompresser le fichier.
+2. Double-cliquer sur **`Install.bat`**.
+
+L'installateur, sans droits administrateur :
+
+- installe Python 3 s'il manque (il demande d'abord) ;
+- copie le diaporama dans `%LOCALAPPDATA%\Diaporama` ;
+- crée une icône **Diaporama** sur le Bureau, dans le menu Démarrer et dans « Envoyer vers ».
+
+`Install.bat` fonctionne aussi tout seul : s'il ne trouve pas les autres fichiers à côté de lui,
+il les télécharge depuis ce dépôt.
+
+Si Windows affiche « Windows a protégé votre ordinateur », cliquer sur
+**Informations complémentaires**, puis **Exécuter quand même**.
+
+Pour désinstaller : menu Démarrer, **Désinstaller Diaporama**.
 
 ## Lancement
 
-- Glisser un dossier de photos sur `Diaporama.bat`, ou double-cliquer dessus et taper le chemin.
+- Double-cliquer sur l'icône **Diaporama** et choisir un dossier.
+- Ou glisser un dossier de photos sur l'icône.
+- Ou clic droit sur un dossier, **Envoyer vers**, **Diaporama**
+  (sous Windows 11, passer d'abord par « Afficher plus d'options »).
 - Ou en ligne de commande :
 
 ```
@@ -21,6 +38,7 @@ py slideshow.py "C:\Users\Moi\Pictures\Vacances"
 ```
 
 Le navigateur s'ouvre ; un clic sur « Démarrer » lance le plein écran.
+Fermer la fenêtre noire arrête le diaporama.
 
 Sur Mac ou Linux : `python3 slideshow.py /chemin/vers/dossier`.
 
