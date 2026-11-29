@@ -1,5 +1,7 @@
 # Diaporama
 
+*[English version](README.en.md)*
+
 Diaporama plein écran de photos et vidéos, affiché dans le navigateur.
 On lui donne le chemin d'un dossier ; un petit serveur local Python sert la page.
 Un seul fichier Python, aucune dépendance.
@@ -53,11 +55,25 @@ Sur Mac ou Linux : `python3 slideshow.py /chemin/vers/dossier`.
 | `--reseau` | accessible depuis les autres appareils du réseau local |
 | `--port 8000` | port du serveur |
 | `--sans-navigateur` | n'ouvre pas le navigateur automatiquement |
+| `--langue fr\|en\|es` | langue de l'interface (défaut : automatique) |
+
+Chaque option a aussi un nom anglais : `--duration`, `--order name|date|random`, `--shuffle`,
+`--network`, `--no-browser`, `--lang`.
 
 ## Réglages dans la page
 
 Roue dentée ou touche `S` : durée par photo, ordre, transition, cadrage, légende,
-son et durée maximale des vidéos, sous-dossiers, boucle. Les choix sont mémorisés.
+son et durée maximale des vidéos, sous-dossiers, boucle, langue. Les choix sont mémorisés.
+
+## Langues
+
+L'interface existe en français, en anglais et en espagnol. Par défaut, la page suit la langue
+du navigateur et les messages de la console celle de Windows ; une langue non traduite
+donne l'anglais. On peut forcer la langue dans les réglages ou avec `--langue`.
+
+Pour ajouter une langue, il suffit de compléter deux dictionnaires dans `slideshow.py` :
+`MSG` (console) et `I18N` (page web), puis d'ajouter la langue au sélecteur.
+L'installateur reste en français.
 
 ## Clavier
 
